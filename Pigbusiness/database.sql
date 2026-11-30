@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS hoyohoy_pig_supply_db CHARACTER SET utf8mb4;
+USE hoyohoy_pig_supply_db;
+CREATE TABLE pig_offers (id INT AUTO_INCREMENT PRIMARY KEY, seller_name VARCHAR(120), contact_number VARCHAR(40), province VARCHAR(80), municipality VARCHAR(80), barangay VARCHAR(80), source_type VARCHAR(40), headcount INT, est_weight_kg DECIMAL(10,2), offered_price_per_kg_php DECIMAL(10,2), status VARCHAR(40), notes TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE inventory_batches (id INT AUTO_INCREMENT PRIMARY KEY, batch_code VARCHAR(40), source_offer_id INT NULL, grade_type VARCHAR(40), headcount INT, total_weight_kg DECIMAL(10,2), unit_cost_php DECIMAL(10,2), status VARCHAR(40), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(source_offer_id) REFERENCES pig_offers(id));
+CREATE TABLE wholesale_orders (id INT AUTO_INCREMENT PRIMARY KEY, order_code VARCHAR(40), business_name VARCHAR(120), buyer_contact_name VARCHAR(120), phone VARCHAR(40), email VARCHAR(120), destination_city VARCHAR(80), destination_province VARCHAR(80), batch_id INT, heads_ordered INT, total_weight_kg DECIMAL(10,2), price_per_kg_php DECIMAL(10,2), total_amount_php DECIMAL(12,2), payment_status VARCHAR(40), order_status VARCHAR(40), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(batch_id) REFERENCES inventory_batches(id));
+CREATE TABLE delivery_trips (id INT AUTO_INCREMENT PRIMARY KEY, trip_code VARCHAR(40), order_id INT, driver_name VARCHAR(120), vehicle_plate VARCHAR(40), route_summary TEXT, departure_time DATETIME, eta_time DATETIME, actual_arrival DATETIME, status VARCHAR(40), FOREIGN KEY(order_id) REFERENCES wholesale_orders(id));
+CREATE TABLE chat_logs (id INT AUTO_INCREMENT PRIMARY KEY, session_id VARCHAR(80), sender VARCHAR(40), message TEXT, intent VARCHAR(40), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+-- no seed batches
+-- no seed orders

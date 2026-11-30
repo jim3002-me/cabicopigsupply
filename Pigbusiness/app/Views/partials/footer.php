@@ -1,0 +1,8 @@
+</main><footer class="footer"><div class="container">© <?=date('Y')?> <?=APP_NAME?> — Mindanao Swine Sourcing & Wholesale</div></footer>
+<button id="msgOwnerBtn" class="btn" style="position:fixed;bottom:24px;left:24px;z-index:999">Message Owner</button>
+<div id="msgOwnerModal" style="display:none;position:fixed;inset:0;background:rgba(20,47,64,.55);align-items:center;justify-content:center;z-index:1000"><div class="card" style="max-width:420px;margin:auto"><h3>Message the Owner</h3><form id="msgOwnerForm" class="form"><textarea name="message" placeholder="Type your message..." required></textarea><button class="btn">Send</button><button type="button" class="btn alt" onclick="document.getElementById('msgOwnerModal').style.display='none'">Cancel</button></form></div></div>
+<script src="<?=BASE_URL?>/public/js/app.js"></script><script src="<?=BASE_URL?>/public/js/chatbot.js"></script>
+<script>
+(function(){var b=document.getElementById('msgOwnerBtn'),m=document.getElementById('msgOwnerModal');b.onclick=function(){m.style.display='flex';};document.getElementById('msgOwnerForm').addEventListener('submit',async function(e){e.preventDefault();var f=Object.fromEntries(new FormData(e.target));await fetch('/Pigbusiness/api/v1/index.php?endpoint=chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:f.message,sender:'user'})});e.target.reset();m.style.display='none';alert('Message sent to the owner');});})();
+</script>
+</body></html>
